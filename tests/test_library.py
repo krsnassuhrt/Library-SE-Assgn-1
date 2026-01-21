@@ -34,5 +34,13 @@ class TestLibrarySprint1(unittest.TestCase):
         lib.return_book(1)
         self.assertEqual(lib.books[1]["status"], "Available")
 
+    def test_generate_report(self):
+        lib = Library()
+        lib.add_book(1, "HP", "Rowling")
+        report = lib.generate_report()
+
+        self.assertIn("ID | Title | Author | Status", report)
+        self.assertIn("HP", report)
+
 if __name__ == "__main__":
     unittest.main()
